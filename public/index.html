@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- Defining document type of the website -->
+<html lang = "en">
+<head>
+<!-- The head section contains metadata about the document, with character set and the document title -->
+<meta charset = "UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LightsOut.</title>
+<!-- Defining title of the Website -->
+<link rel="stylesheet" href="src/css/style.css">
+<!-- Link to an external stylesheet for styling the website -->
+</head>
+
+
+<body>
+<!-- JavaScript script for handling user registration -->
+<script src="src/js/script.js"></script>
+<script src="src/js/login.js"></script>
+<script src="src/js/register.js"></script>
+<script src="src/js/calendar.js"></script>
+<script src="src/js/posts.js"></script>
+<script src="src/js/search.js"></script>
+<script src="src/js/updates.js"></script>
+<script src="src/js/notification.js"></script>
+<!-- The body section contains the main contents of the website -->
+<header>
+    <!-- Container for user section -->
+    <div id="userSection">
+      <div id="messageContainer" class="message-container"></div>
+        <!-- F1 logo -->
+        <img src="src/images/logo.jpg" alt="F1 Logo" class="logo">
+        <!-- Login modal -->
+        <div id="loginModal" class="modal">
+          <!-- Modal content -->
+          <div class="modal-content" style="margin: 8% auto; max-height: 50%;">
+            <!-- Login title -->
+            <h2 style="margin-bottom: 2%;">LOGIN</h2>
+            <!-- Login form -->
+            <form id="loginForm">
+              <label for="login-username">Username:</label><br>
+              <!-- Username input -->
+              <input type="text" id="login-username" name="login-username"><br>
+              <label for="login-password">Password:</label><br>
+              <!-- Password input -->
+              <input type="password" id="login-password" name="login-password"><br><br>
+              <!-- Login button -->
+              <button id="loginBtn" onclick="login()">Login</button><br>
+              <label style="font-size: 1.2rem;"> Don't Have an Account? </label>
+              <button id="changeRegister" onclick="openRegisterModal()">Register</button>
+            </form>
+          </div>
+        </div>
+        <!-- Register modal -->
+        <div id="registerModal" class="modal">
+          <!-- Modal content -->
+          <div class="modal-content" style="margin: 5% auto;">
+            <!-- Register title -->
+            <h2>REGISTER</h2>
+            <!-- Register form -->
+            <form id="registerForm">
+              <label for="name">Name:</label><br>
+              <!-- Name input -->
+              <input type="text" id="name" name="reg-name"><br>
+              <label for="username">Username:</label><br>
+              <!-- Username input -->
+              <input type="text" id="username" name="reg-username"><br>
+              <label for="email">Email:</label><br>
+              <!-- Email input -->
+              <input type="email" id="email" name="reg-email"><br>
+              <label for="password">Password:</label><br>
+              <!-- Password input -->
+              <input type="password" id="password" name="reg-password"><br>
+              <label for="rePassword"> Confirm Password:</label><br>
+              <!-- Confirm password input -->
+              <input type="password" id="rePassword" name="reg-rePassword"><br><br>
+              <!-- Register button -->
+              <button id="registerBtn" onclick="register()">Register</button><br>
+              <label style="font-size: 1.2rem;"> Have an Account? </label>
+              <button id="changeLogin" onclick="openLoginModal()" onchange=""> Login</button>
+            </form>
+          </div>
+        </div>
+        <!-- Button to open login modal -->
+        <button id="LogOut" onclick="logOut()" style="margin-left: 100%;">LogOut</button>
+    </div>
+</header>
+
+
+<div class="container">
+    <!-- Section for feature navigation -->
+    <section id="featureNav" class="section" style="margin-top: 2.5%; padding: 0px; visibility: hidden;">
+      <!-- Feature: Home -->
+      <div class="feature">
+        <!-- Button to toggle feature events -->
+        <button onclick="showMainFeed()" style="margin-top: 10%;"> Home </button>
+      </div>
+      <!-- Feature: Team Updates -->
+      <div class="feature">
+        <!-- Button to toggle feature team updates -->
+        <button id="teamUpdatesBtn" onclick="openModal('teamUpdatesModal')">Team Updates</button>
+        <!-- Search modal -->
+        <div id="teamUpdatesModal" class="modal">
+          <div class="modal-content" style="margin: 5% auto;">
+            <h2>Team Updates</h2>
+            <!-- Close button for modal -->
+            <span class="close" onclick="closeModal('teamUpdatesModal')">&times;</span>
+            <button onclick="loadTeamUpdates()" style="width: 10rem; height: 3rem; border-radius: 10px; margin-bottom: 10px;"> View Updates </button>
+            <div id="updateContainer"></div>
+          </div>
+        </div>    
+      </div>
+      <!-- Feature: Search -->
+      <div class="feature">
+        <!-- Button to open search modal -->
+        <button onclick="openModal('searchModal')">Search</button>
+        <!-- Search modal -->
+        <div id="searchModal" class="modal">
+          <div class="modal-content" style="margin: 5% auto;">
+            <!-- Close button for modal -->
+            <span class="close" onclick="closeModal('searchModal')">&times;</span>
+            <!-- Input field for search -->
+            <br>
+            <input type="text" id="searchInput" placeholder="Search username" style="margin-top: 5%;">
+            <br>
+            <!-- Button to trigger search -->
+            <button onclick="searchUser()" style="width: 7rem; height: 3rem; border-radius: 10px; margin-bottom: 10px;">Search</button>
+            <!-- Container to display search result -->
+            <div id="searchResult"></div>
+          </div>
+        </div>      
+      </div>
+      <!-- Feature: Notifications -->
+      <div class="feature">
+        <!-- Button to open notifications modal -->
+        <button onclick="openModal('notificationsModal')">Notifications</button>
+        <!-- Notifications modal -->
+        <div id="notificationsModal" class="modal">
+          <div class="modal-content" style="margin: 5% auto;">
+            <!-- Close button for modal -->
+            <span class="close" onclick="closeModal('notificationsModal')">&times;</span>
+            <!-- Notifications title -->
+            <h2>Notifications</h2>
+            <button onclick="loadNotifications()" style="width: 15rem; height: 3rem; border-radius: 10px; margin-bottom: 10px;"> View Notifications </button>
+            <!-- List of notifications -->
+            <div id="notificationContainer">
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Feature: Upload -->
+      <div class="feature">
+        <!-- Button to open upload modal -->
+        <button onclick="openModal('uploadModal')">Upload</button>
+        <!-- Upload modal -->
+        <div id="uploadModal" class="modal">
+          <div class="modal-content" style="margin: 5% auto; height: 60%">
+            <!-- Close button for modal -->
+            <span class="close" onclick="closeModal('uploadModal')">&times;</span>
+            <!-- Upload post title -->
+            <h2>Upload Post</h2>
+            <!-- Form for uploading post -->
+            <form id="postForm" method="post" enctype="multipart/form-data">
+              <!-- Caption input -->
+              <h3 style="margin-bottom: 1%;">Caption:</h3>
+              <br>
+              <input type="text" id="caption" placeholder="caption" required>
+              <br>
+              <br>
+              <!-- Image input -->
+              <h3 style="margin-bottom: 1%;">Image:</h3>
+              <br>
+              <input type="file" id="myFile" name="myFile" required>
+              <br>
+              <br>
+              <!-- Button to submit upload -->
+              <button type="button" id="uploadButton" onclick="uploadContent()" style="width: 6rem; height: 2rem;">Upload</button>
+            </form>
+          </div>
+        </div> 
+      </div>
+    </section>
+
+<!-- Post feed -->
+<section id="posts" class="section" style="padding: 2px; width: 50%;">
+    <!-- Container for post feed -->
+    <div id="HomePosts">
+    </div>
+</section>
+
+<section id="selectedUserPosts" class="section" style="padding: 2px; width: 50%; display: none;">
+  <div id="userInfo"></div>
+  <div id="userPosts"></div>
+</section>
+
+<section id="userAccount" class="section" style="width: 21.5%;">
+  <div class="user-info">
+    <div class="user-text">
+      <!-- Heading for the calendar section -->
+      <h1 id="userName"> </h1>
+      <div class="user-stats">
+        <h3 style="margin-left: 12%;">Posts <span id="postsCount"></span></h3>
+        <h3>Followers <span id="followersCount"></span></h3>
+        <h3>Following <span id="followingCount"></span></h3>
+      </div>
+    </div>
+    <!-- User account icon (placeholder) -->
+    <img src="src/images/user_icon.jpg" alt="User Icon" class="user-icon">
+  </div>
+</section>
+
+<section id="calendar" class="section">
+    <button id="viewCal" onclick="generateCalendar()"> View Calendar </button>
+    <!-- Heading to display the current month -->
+    <h2 class="month-heading" id="month-heading"></h2>
+    <!-- Container for the calendar -->
+    <div id="calendar-container">
+        <!-- Table to display the calendar -->
+        <table class="calendar" id="calendar-table">
+            <!-- Table header containing day names -->
+            <thead>
+                <tr>
+                    <th>Sun</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                </tr>
+            </thead>
+            <!-- Table body to contain the calendar dates -->
+            <tbody id="calendar-body">
+                <!-- Calendar body will be dynamically generated here -->
+            </tbody>
+        </table>
+    </div>
+    <div class="modal" id="eventModal">
+      <div class="modal-content" style="color: black; margin-left: 32.5%; margin-top: 10rem; height: 50%;">
+          <div class="close" onclick="closeModal('eventModal')">&times;</div>
+          <br>
+          <h1>RACE DETAILS</h1>
+          <br>
+          <h2>Name: <span id="eventName"></span></h2>
+          <h2>Date: <span id="eventDate"></span></h2>
+          <h2>Location: <span id="eventLocation"></span></h2>
+      </div>
+  </div>
+</section>
+</div>
+<section class="footer" id = "Footer">
+<!-- Footer section -->
+</section>
+</body> 
+</html>
